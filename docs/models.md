@@ -28,13 +28,13 @@ Sources were read on the dates shown; re-check a model card before using a model
 | FLUX.2 [klein] 4B | 4B | Apache 2.0 | 12 GB | Fine. The 9B and [dev] weights are non-commercial |
 | Qwen-Image 2.1 (Sep 2026) | - | Research only | - | Not usable commercially without a separate licence |
 
-## Honest quality comparison with Higgsfield
+## Honest quality comparison with hosted platforms
 
-Higgsfield (Dec 2026) serves hosted models such as Kling 4.0, Seedance 2.5, Veo 3.1 and Wan 3.0, with native audio and up to 30 s clips. None of those weights are public.
+Hosted platforms (Dec 2026) serve models such as Kling 4.0, Seedance 2.5, Veo 3.1 and Wan 3.0, with native audio and up to 30 s clips. None of those weights are public.
 
 - **Where the open stack is behind:** motion realism in complex action, physics, hands, prompt following on long prompts, native clip length (5 s for Wan 2.2 vs 10-30 s hosted), and audio (only LTX-2.5 has it).
 - **Where it can match or win:** brand consistency (LoRA on the RUSH look and recurring characters), image-to-video from a strong first frame, b-roll, product/phone shots, posters, unlimited drafts with no credits, privacy, and full control of seeds and settings.
-- **Practical split:** run volume work (quiz/company posts, b-roll, character clips from a good first frame) on the studio; keep Higgsfield for the few hero shots a month that need the top hosted models.
+- **Practical split:** run volume work (social posts, b-roll, character clips from a good first frame) on the studio; use a hosted top model only for the rare hero shot that needs it.
 
 ## Sources
 - https://vdf.ai/blog/best-local-video-generation-models/ (4 Nov 2026)

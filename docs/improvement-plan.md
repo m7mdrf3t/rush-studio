@@ -5,7 +5,7 @@ Fine-tuning a 14B video model from scratch isn't realistic or needed. The gains 
 
 ## 1. Brand style + camera LoRA (Wan 2.2 14B) - biggest win
 - **Teaches:** black canvas, #FFF500 accents, upscale class-A places, warm practical light, and the motion you want: the character keeps moving while a fast handheld camera follows.
-- **Data:** 20-60 clips of 2-5 s each that already look like RUSH: your best Higgsfield outputs you have rights to, your own phone footage of real upscale places, stock you've licensed. Mix wide, medium and close shots. No text overlays or logos burned in (they get learned).
+- **Data:** 20-60 clips of 2-5 s each that already look like RUSH: past AI outputs you hold the rights to, your own phone footage of real upscale places, stock you've licensed. Mix wide, medium and close shots. No text overlays or logos burned in (they get learned).
 - **Captions:** one plain English sentence per clip: who, action, place, camera move. `prepare_dataset.py` makes the sheet; you fill it.
 - **Config:** `training/configs/rush_style_wan22.yaml`, trigger word `rushstyle`, ~2500 steps, spot A100 (~$3-5).
 - **Check:** sample prompts every 250 steps; pick the checkpoint where the look is clear but faces and motion aren't distorted (usually 1500-2500).

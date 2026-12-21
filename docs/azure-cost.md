@@ -13,7 +13,7 @@ Region: serverless A100 is offered in Australia East, Brazil South, Canada Centr
 
 Quota: pay-as-you-go and EA subscriptions have serverless A100 and T4 quota by default. Other subscription types (sponsorship, MSDN, free) may need a request for **"Managed Environment Consumption NCA100 GPUs"**. A spot training VM needs **Spot vCPU** quota (24 for NC24ads).
 
-## Rough monthly cost for RUSH volume
+## Rough monthly cost for an example workload
 
 Assumptions (estimates, not measurements, refine after the first week):
 - 30 final videos (1 a day, 5 s, 720p) + 90 drafts (3 per final)
@@ -51,7 +51,7 @@ Ways to cut it:
 - https://www.thundercompute.com/blog/azure-gpu-instances (updated 11 Dec 2026)
 - https://learn.microsoft.com/en-us/azure/container-apps/gpu-serverless-overview
 
-## Spot mode (the deployed default since 21 Dec 2026)
+## Spot mode (the default)
 
 `gpuMode=spot`: a VM scale set of spot `Standard_NC24ads_A100_v4` (1x A100 80GB) in **East US**, sitting at
 0 machines. The API turns it on when a job is queued; it switches itself off after 10 minutes with no work.

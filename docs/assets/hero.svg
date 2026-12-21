@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="560" viewBox="0 0 1280 560" role="img" aria-label="RUSH Studio: prompt or image, 480p draft, approve, final render">
+  <defs>
+    <pattern id="stripes" width="48" height="48" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+      <rect width="48" height="48" fill="#050505"/>
+      <rect width="14" height="48" fill="#0d0d0d"/>
+    </pattern>
+    <linearGradient id="fade" x1="0" x2="0" y1="0" y2="1">
+      <stop offset="0" stop-color="#000" stop-opacity="0"/>
+      <stop offset="1" stop-color="#000" stop-opacity=".85"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="560" fill="url(#stripes)"/>
+  <rect width="1280" height="560" fill="url(#fade)"/>
+  <rect x="0" y="0" width="1280" height="8" fill="#FFF500"/>
+  <text x="80" y="150" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="800" fill="#FFF500" letter-spacing="4">RUSH</text>
+  <text x="400" y="150" font-family="Helvetica, Arial, sans-serif" font-size="96" font-weight="300" fill="#f4f4f4">Studio</text>
+  <text x="82" y="205" font-family="Helvetica, Arial, sans-serif" font-size="28" fill="#cfcfcf">Self-hosted AI image &amp; video studio on Azure</text>
+  <text x="82" y="245" font-family="Helvetica, Arial, sans-serif" font-size="22" fill="#8f8f8f">Open models · Arabic-first UI · spot A100 that scales to zero · your own LoRAs</text>
+  <g font-family="Helvetica, Arial, sans-serif" font-size="22">
+    <g transform="translate(82,330)">
+      <rect width="240" height="110" rx="18" fill="#151515" stroke="#2a2a2a"/>
+      <text x="24" y="46" fill="#FFF500" font-weight="700">1 · Prompt</text>
+      <text x="24" y="80" fill="#bdbdbd" font-size="18">text or a first frame</text>
+    </g>
+    <path d="M330 385 h40" stroke="#FFF500" stroke-width="3"/><path d="M366 377 l10 8 l-10 8" fill="none" stroke="#FFF500" stroke-width="3"/>
+    <g transform="translate(384,330)">
+      <rect width="240" height="110" rx="18" fill="#151515" stroke="#2a2a2a"/>
+      <text x="24" y="46" fill="#FFF500" font-weight="700">2 · 480p draft</text>
+      <text x="24" y="80" fill="#bdbdbd" font-size="18">4-step, cents per clip</text>
+    </g>
+    <path d="M632 385 h40" stroke="#FFF500" stroke-width="3"/><path d="M668 377 l10 8 l-10 8" fill="none" stroke="#FFF500" stroke-width="3"/>
+    <g transform="translate(686,330)">
+      <rect width="240" height="110" rx="18" fill="#151515" stroke="#2a2a2a"/>
+      <text x="24" y="46" fill="#FFF500" font-weight="700">3 · Approve</text>
+      <text x="24" y="80" fill="#bdbdbd" font-size="18">same seed, same look</text>
+    </g>
+    <path d="M934 385 h40" stroke="#FFF500" stroke-width="3"/><path d="M970 377 l10 8 l-10 8" fill="none" stroke="#FFF500" stroke-width="3"/>
+    <g transform="translate(988,330)">
+      <rect width="232" height="110" rx="18" fill="#FFF500"/>
+      <text x="24" y="46" fill="#000" font-weight="800">4 · Final</text>
+      <text x="24" y="80" fill="#111" font-size="18">720p+, upscale, 60fps</text>
+    </g>
+  </g>
+  <text x="82" y="510" font-family="Helvetica, Arial, sans-serif" font-size="18" fill="#6f6f6f">Wan 2.2 · LTX-2.5 · Z-Image · Qwen-Image · FastAPI · React · Azure Container Apps · Bicep</text>
+</svg>
