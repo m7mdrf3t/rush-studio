@@ -1,0 +1,62 @@
+# Recurring RUSH character LoRA on Z-Image Turbo (images).
+# Workflow: generate the character's first frame with this LoRA, then animate it with
+# Wan 2.2 I2V. The video model copies the face from the first frame, so identity stays
+# steady without training a 14B video LoRA per character.
+#
+# Adapted from ai-toolkit's Z-Image Turbo example; diff against the example in your checkout.
+# Only train on people who have agreed in writing to be the character.
+job: extension
+config:
+  name: rush_character_zimage
+  process:
+    - type: diffusion_trainer
+      training_folder: /data/output
+      device: cuda
+      trigger_word: rushchar1
+      network:
+        type: lora
+        linear: 32
+        linear_alpha: 32
+      save:
+        dtype: bf16
+        save_every: 250
+        max_step_saves_to_keep: 6
+      datasets:
+        - folder_path: /data/datasets/rush_character_1
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          resolution: [768, 1024]
+      train:
+        batch_size: 1
+        steps: 2000
+        gradient_accumulation: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        optimizer: adamw8bit
+        lr: 1e-4
+        optimizer_params:
+          weight_decay: 1e-4
+        dtype: bf16
+        unload_text_encoder: true
+      model:
+        name_or_path: Tongyi-MAI/Z-Image-Turbo
+        arch: "zimage:turbo"
+        quantize: false
+        low_vram: false
+      sample:
+        sampler: flowmatch
+        sample_every: 250
+        width: 768
+        height: 1344
+        guidance_scale: 1
+        sample_steps: 8
+        seed: 42
+        prompts:
+          - "rushchar1 sitting in an upscale cafe with a cup of matcha, looking at a phone, warm light"
+          - "rushchar1 walking on a city street at night, black and yellow neon reflections"
+          - "portrait of rushchar1 in a tailored black suit, studio light"
+meta:
+  name: rush_character_zimage
+  version: "1.0"

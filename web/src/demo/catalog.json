@@ -1,0 +1,500 @@
+{
+ "models": [
+  {
+   "key": "wan22-i2v-a14b",
+   "label": "Wan 2.2 I2V 14B (أقوى جودة، من صورة)",
+   "repo": "Wan-AI/Wan2.2-I2V-A14B-Diffusers",
+   "kinds": [
+    "i2v"
+   ],
+   "queue": "gpu-video",
+   "licence": "Apache-2.0",
+   "commercial_ok": "yes",
+   "draft": {
+    "sizes": {
+     "9:16": [
+      480,
+      832
+     ],
+     "16:9": [
+      832,
+      480
+     ],
+     "1:1": [
+      640,
+      640
+     ]
+    },
+    "steps": 4,
+    "guidance": 1.0,
+    "fps": 16,
+    "max_seconds": 5,
+    "est_gpu_minutes": 3,
+    "extra": {
+     "lightning": true
+    }
+   },
+   "final": {
+    "sizes": {
+     "9:16": [
+      720,
+      1280
+     ],
+     "16:9": [
+      1280,
+      720
+     ],
+     "1:1": [
+      960,
+      960
+     ]
+    },
+    "steps": 40,
+    "guidance": 3.5,
+    "fps": 16,
+    "max_seconds": 5,
+    "est_gpu_minutes": 30,
+    "extra": {}
+   },
+   "frame_rule": 4,
+   "audio": false,
+   "experimental": false,
+   "notes": "Draft uses the lightx2v 4-step distill LoRAs (Apache-2.0); final uses the full 40-step schedule."
+  },
+  {
+   "key": "wan22-t2v-a14b",
+   "label": "Wan 2.2 T2V 14B (أقوى جودة، من نص)",
+   "repo": "Wan-AI/Wan2.2-T2V-A14B-Diffusers",
+   "kinds": [
+    "t2v"
+   ],
+   "queue": "gpu-video",
+   "licence": "Apache-2.0",
+   "commercial_ok": "yes",
+   "draft": {
+    "sizes": {
+     "9:16": [
+      480,
+      832
+     ],
+     "16:9": [
+      832,
+      480
+     ],
+     "1:1": [
+      640,
+      640
+     ]
+    },
+    "steps": 20,
+    "guidance": 3.0,
+    "fps": 16,
+    "max_seconds": 5,
+    "est_gpu_minutes": 8,
+    "extra": {}
+   },
+   "final": {
+    "sizes": {
+     "9:16": [
+      720,
+      1280
+     ],
+     "16:9": [
+      1280,
+      720
+     ],
+     "1:1": [
+      960,
+      960
+     ]
+    },
+    "steps": 40,
+    "guidance": 4.0,
+    "fps": 16,
+    "max_seconds": 5,
+    "est_gpu_minutes": 30,
+    "extra": {}
+   },
+   "frame_rule": 4,
+   "audio": false,
+   "experimental": false,
+   "notes": ""
+  },
+  {
+   "key": "wan22-ti2v-5b",
+   "label": "Wan 2.2 5B (سريع، نص أو صورة)",
+   "repo": "Wan-AI/Wan2.2-TI2V-5B-Diffusers",
+   "kinds": [
+    "t2v",
+    "i2v"
+   ],
+   "queue": "gpu-video",
+   "licence": "Apache-2.0",
+   "commercial_ok": "yes",
+   "draft": {
+    "sizes": {
+     "9:16": [
+      704,
+      1280
+     ],
+     "16:9": [
+      1280,
+      704
+     ],
+     "1:1": [
+      960,
+      960
+     ]
+    },
+    "steps": 30,
+    "guidance": 5.0,
+    "fps": 24,
+    "max_seconds": 5,
+    "est_gpu_minutes": 4,
+    "extra": {}
+   },
+   "final": {
+    "sizes": {
+     "9:16": [
+      704,
+      1280
+     ],
+     "16:9": [
+      1280,
+      704
+     ],
+     "1:1": [
+      960,
+      960
+     ]
+    },
+    "steps": 50,
+    "guidance": 5.0,
+    "fps": 24,
+    "max_seconds": 5,
+    "est_gpu_minutes": 8,
+    "extra": {}
+   },
+   "frame_rule": 4,
+   "audio": false,
+   "experimental": false,
+   "notes": ""
+  },
+  {
+   "key": "ltx25",
+   "label": "LTX-2.5 22B (فيديو بصوت، لحد 1080p)",
+   "repo": "Lightricks/LTX-2.5-Diffusers",
+   "kinds": [
+    "t2v",
+    "i2v"
+   ],
+   "queue": "gpu-video",
+   "licence": "LTX-2.x Community License",
+   "commercial_ok": "free under $10M yearly revenue; paid licence above",
+   "draft": {
+    "sizes": {
+     "9:16": [
+      544,
+      960
+     ],
+     "16:9": [
+      960,
+      544
+     ],
+     "1:1": [
+      768,
+      768
+     ]
+    },
+    "steps": 8,
+    "guidance": 1.0,
+    "fps": 24,
+    "max_seconds": 6,
+    "est_gpu_minutes": 3,
+    "extra": {
+     "distilled": true
+    }
+   },
+   "final": {
+    "sizes": {
+     "9:16": [
+      1088,
+      1920
+     ],
+     "16:9": [
+      1920,
+      1088
+     ],
+     "1:1": [
+      1280,
+      1280
+     ]
+    },
+    "steps": 40,
+    "guidance": 4.0,
+    "fps": 24,
+    "max_seconds": 8,
+    "est_gpu_minutes": 15,
+    "extra": {}
+   },
+   "frame_rule": 8,
+   "audio": true,
+   "experimental": true,
+   "notes": "Diffusers support needs diffusers from GitHub main. Validate on first deploy before relying on it."
+  },
+  {
+   "key": "zimage-turbo",
+   "label": "Z-Image Turbo (صور سريعة جدًا)",
+   "repo": "Tongyi-MAI/Z-Image-Turbo",
+   "kinds": [
+    "t2i"
+   ],
+   "queue": "gpu-image",
+   "licence": "Apache-2.0",
+   "commercial_ok": "yes",
+   "draft": {
+    "sizes": {
+     "9:16": [
+      768,
+      1344
+     ],
+     "16:9": [
+      1344,
+      768
+     ],
+     "1:1": [
+      1024,
+      1024
+     ]
+    },
+    "steps": 8,
+    "guidance": 0.0,
+    "fps": 16,
+    "max_seconds": 5.0,
+    "est_gpu_minutes": 0.2,
+    "extra": {}
+   },
+   "final": {
+    "sizes": {
+     "9:16": [
+      1088,
+      1920
+     ],
+     "16:9": [
+      1920,
+      1088
+     ],
+     "1:1": [
+      1536,
+      1536
+     ]
+    },
+    "steps": 9,
+    "guidance": 0.0,
+    "fps": 16,
+    "max_seconds": 5.0,
+    "est_gpu_minutes": 0.4,
+    "extra": {}
+   },
+   "frame_rule": 4,
+   "audio": false,
+   "experimental": false,
+   "notes": ""
+  },
+  {
+   "key": "qwen-image-2512",
+   "label": "Qwen-Image 2512 (صور بنص مكتوب جوّاها)",
+   "repo": "Qwen/Qwen-Image-2512",
+   "kinds": [
+    "t2i"
+   ],
+   "queue": "gpu-image",
+   "licence": "Apache-2.0",
+   "commercial_ok": "yes",
+   "draft": {
+    "sizes": {
+     "9:16": [
+      768,
+      1344
+     ],
+     "16:9": [
+      1344,
+      768
+     ],
+     "1:1": [
+      1024,
+      1024
+     ]
+    },
+    "steps": 25,
+    "guidance": 4.0,
+    "fps": 16,
+    "max_seconds": 5.0,
+    "est_gpu_minutes": 0.7,
+    "extra": {}
+   },
+   "final": {
+    "sizes": {
+     "9:16": [
+      1088,
+      1920
+     ],
+     "16:9": [
+      1920,
+      1088
+     ],
+     "1:1": [
+      1536,
+      1536
+     ]
+    },
+    "steps": 50,
+    "guidance": 4.0,
+    "fps": 16,
+    "max_seconds": 5.0,
+    "est_gpu_minutes": 2,
+    "extra": {}
+   },
+   "frame_rule": 4,
+   "audio": false,
+   "experimental": false,
+   "notes": ""
+  },
+  {
+   "key": "qwen-image-edit-2511",
+   "label": "Qwen-Image Edit 2511 (تعديل صورة)",
+   "repo": "Qwen/Qwen-Image-Edit-2511",
+   "kinds": [
+    "edit"
+   ],
+   "queue": "gpu-image",
+   "licence": "Apache-2.0",
+   "commercial_ok": "yes",
+   "draft": {
+    "sizes": {
+     "9:16": [
+      768,
+      1344
+     ],
+     "16:9": [
+      1344,
+      768
+     ],
+     "1:1": [
+      1024,
+      1024
+     ]
+    },
+    "steps": 25,
+    "guidance": 4.0,
+    "fps": 16,
+    "max_seconds": 5.0,
+    "est_gpu_minutes": 0.7,
+    "extra": {}
+   },
+   "final": {
+    "sizes": {
+     "9:16": [
+      1088,
+      1920
+     ],
+     "16:9": [
+      1920,
+      1088
+     ],
+     "1:1": [
+      1536,
+      1536
+     ]
+    },
+    "steps": 50,
+    "guidance": 4.0,
+    "fps": 16,
+    "max_seconds": 5.0,
+    "est_gpu_minutes": 2,
+    "extra": {}
+   },
+   "frame_rule": 4,
+   "audio": false,
+   "experimental": false,
+   "notes": ""
+  }
+ ],
+ "presets": [
+  {
+   "key": "none",
+   "label": "بدون (البرومبت زي ما هو)",
+   "kinds": [
+    "t2v",
+    "i2v",
+    "t2i",
+    "edit"
+   ],
+   "prefix": "",
+   "suffix": "",
+   "negative": "",
+   "aspect": "9:16"
+  },
+  {
+   "key": "rush-luxury-follow",
+   "label": "RUSH: مكان راقي + كاميرا سريعة ورا الشخصية",
+   "kinds": [
+    "t2v",
+    "i2v"
+   ],
+   "prefix": "Cinematic vertical shot in an upscale, class A setting.",
+   "suffix": "The character keeps moving; a fast, handheld tracking camera follows closely and reacts to the movement. Premium materials, warm practical lights, shallow depth of field, rich contrast, subtle yellow (#FFF500) accents against deep black tones, 4k commercial look.",
+   "negative": "low quality, blurry, jpeg artifacts, distorted hands, extra fingers, deformed face, cheap interior, plastic look, oversaturated, watermark, logo, garbled text, static camera, frozen motion, flicker",
+   "aspect": "9:16"
+  },
+  {
+   "key": "rush-market-broll",
+   "label": "RUSH: لقطات بورصة وشاشات (من غير أشخاص)",
+   "kinds": [
+    "t2v",
+    "i2v",
+    "t2i"
+   ],
+   "prefix": "Stylish financial b-roll, no people in focus.",
+   "suffix": "Glowing market tickers and candlestick charts on dark glass screens, slow parallax and rack focus, black canvas with neon yellow (#FFF500) highlights, clean modern fintech mood.",
+   "negative": "low quality, blurry, jpeg artifacts, distorted hands, extra fingers, deformed face, cheap interior, plastic look, oversaturated, watermark, logo, garbled text, static camera, frozen motion, flicker, people in focus, readable fake numbers",
+   "aspect": "9:16"
+  },
+  {
+   "key": "rush-product-phone",
+   "label": "RUSH: موبايل وتطبيق في مكان فخم",
+   "kinds": [
+    "t2v",
+    "i2v",
+    "t2i",
+    "edit"
+   ],
+   "prefix": "Premium product shot of a modern smartphone showing a fintech app.",
+   "suffix": "Placed on a marble cafe table next to a fancy cup of matcha, soft morning light, black and yellow (#FFF500) brand palette, macro lens, slow orbit camera.",
+   "negative": "low quality, blurry, jpeg artifacts, distorted hands, extra fingers, deformed face, cheap interior, plastic look, oversaturated, watermark, logo, garbled text, static camera, frozen motion, flicker",
+   "aspect": "9:16"
+  },
+  {
+   "key": "rush-poster",
+   "label": "RUSH: بوستر/كفر بوست",
+   "kinds": [
+    "t2i",
+    "edit"
+   ],
+   "prefix": "Bold social media poster, black background, neon yellow (#FFF500) accents.",
+   "suffix": "Minimal layout with generous empty space for headline text, crisp, high contrast, editorial design.",
+   "negative": "low quality, blurry, jpeg artifacts, distorted hands, extra fingers, deformed face, cheap interior, plastic look, oversaturated, watermark, logo, garbled text, static camera, frozen motion, flicker",
+   "aspect": "9:16"
+  }
+ ],
+ "loras": [
+  {
+   "name": "rush_style_v1",
+   "label": "ستايل RUSH",
+   "base": "wan22-i2v-a14b",
+   "trigger": "rushstyle",
+   "default_scale": 0.8
+  }
+ ],
+ "daily_gpu_minutes_cap": 240
+}

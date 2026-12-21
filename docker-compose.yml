@@ -1,0 +1,30 @@
+# Local run without a GPU: the worker draws labelled test patterns instead of calling a model.
+#   STUDIO_API_KEY=dev docker compose up --build   ->  http://localhost:8000
+# On a machine with an NVIDIA GPU, set MOCK_INFERENCE=0 and uncomment the deploy block.
+services:
+  api:
+    build: { context: ., dockerfile: api/Dockerfile }
+    ports: ["8000:8000"]
+    environment:
+      STORAGE_BACKEND: local
+      DATA_DIR: /data
+      MODELS_DIR: /models
+      STUDIO_API_KEY: ${STUDIO_API_KEY:-}
+    volumes: [studio-data:/data, models:/models]
+    user: "0"
+  worker:
+    build: { context: ., dockerfile: worker/Dockerfile }
+    environment:
+      STORAGE_BACKEND: local
+      DATA_DIR: /data
+      MODELS_DIR: /models
+      HF_HOME: /models/hf
+      MOCK_INFERENCE: ${MOCK_INFERENCE:-1}
+    volumes: [studio-data:/data, models:/models]
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]
+volumes:
+  studio-data:
+  models:

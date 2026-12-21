@@ -1,0 +1,10 @@
+node_modules/
+dist/
+api/web_dist/
+__pycache__/
+*.pyc
+.venv/
+.studio-data/
+.models/
+.env
+*.safetensors

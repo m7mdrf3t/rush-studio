@@ -1,0 +1,73 @@
+# RUSH style + camera LoRA for Wan 2.2 14B (video).
+# Teaches the look (black + #FFF500, upscale places, rich contrast) and the motion
+# (moving subject, fast following camera). Use with the trigger word "rushstyle".
+#
+# Adapted from ai-toolkit's config/examples/train_lora_wan22_14b_24gb.yaml for one A100 80GB.
+# Field names change between ai-toolkit versions: diff this file against the example in the
+# checkout you install before the first run.
+job: extension
+config:
+  name: rush_style_wan22
+  process:
+    - type: diffusion_trainer
+      training_folder: /data/output
+      device: cuda
+      trigger_word: rushstyle
+      network:
+        type: lora
+        linear: 32
+        linear_alpha: 32
+      save:
+        dtype: bf16
+        save_every: 250
+        max_step_saves_to_keep: 6
+      datasets:
+        - folder_path: /data/datasets/rush_style
+          caption_ext: txt
+          caption_dropout_rate: 0.05
+          resolution: [480]
+          num_frames: 33        # ~2 s at 16 fps; clips come from prepare_dataset.py --mode video
+          shrink_video_to_frames: true
+      train:
+        batch_size: 1
+        steps: 2500
+        gradient_accumulation: 1
+        train_unet: true
+        train_text_encoder: false
+        gradient_checkpointing: true
+        noise_scheduler: flowmatch
+        timestep_type: linear
+        optimizer: adamw8bit
+        lr: 1e-4
+        optimizer_params:
+          weight_decay: 1e-4
+        dtype: bf16
+        cache_text_embeddings: true
+      model:
+        name_or_path: ai-toolkit/Wan2.2-T2V-A14B-Diffusers-bf16
+        arch: wan22_14b
+        quantize: true
+        qtype: qfloat8          # 80 GB fits fp8 comfortably; no 4-bit needed
+        quantize_te: true
+        qtype_te: qfloat8
+        low_vram: false
+        model_kwargs:
+          train_high_noise: true   # high-noise expert = layout and motion
+          train_low_noise: true    # low-noise expert = texture and look
+      sample:
+        sampler: flowmatch
+        sample_every: 250
+        width: 480
+        height: 832
+        num_frames: 33
+        fps: 16
+        guidance_scale: 3.5
+        sample_steps: 25
+        seed: 42
+        prompts:
+          - "rushstyle, a young investor walks through a marble hotel lobby holding a matcha latte, fast tracking camera follows"
+          - "rushstyle, close up of a phone showing stock charts on a dark cafe table, slow orbit camera"
+          - "rushstyle, a woman in a tailored suit steps out of a black car at night, handheld camera follows her"
+meta:
+  name: rush_style_wan22
+  version: "1.0"
