@@ -1,0 +1,41 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build web UI
+        working-directory: web
+        run: npm ci && npm run build && cp -r dist ../api/web_dist
+      - name: Install API deps
+        run: pip install -r api/requirements.txt httpx
+      - name: End-to-end smoke test (mock worker, no GPU)
+        env:
+          STORAGE_BACKEND: local
+          MOCK_INFERENCE: "1"
+          DATA_DIR: ${{ runner.temp }}/studio
+          MODELS_DIR: ${{ runner.temp }}/models
+          PYTHONPATH: ${{ github.workspace }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+          (cd api && uvicorn app.main:app --port 8000 &)
+          (cd worker && PYTHONPATH=$PYTHONPATH:$PWD python worker.py &)
+          sleep 5
+          python tests/smoke_test.py http://localhost:8000
+      - name: Compile Bicep
+        run: az bicep build --file infra/main.bicep --stdout > /dev/null && az bicep build --file infra/training-vm.bicep --stdout > /dev/null

@@ -12,7 +12,7 @@ param vmSize string = 'Standard_NC24ads_A100_v4'
 @description('Spot keeps training around 80% cheaper. Needs "Spot vCPU" quota in the region.')
 param useSpot bool = true
 
-param adminUsername string = 'mo'
+param adminUsername string = 'azureuser'
 
 @description('Your SSH public key (ssh-ed25519 ... or ssh-rsa ...).')
 param sshPublicKey string

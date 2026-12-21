@@ -1,7 +1,7 @@
 import type { Catalog, Job, JobCreate, Usage } from "./types";
 import { demoApi } from "./demo/demoApi";
 
-const DEMO = import.meta.env.VITE_DEMO === "1";
+export const DEMO = import.meta.env.VITE_DEMO === "1";
 
 const KEY_STORAGE = "rush-studio-key";
 

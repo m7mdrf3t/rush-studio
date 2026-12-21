@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Run once on the training VM (infra/training-vm.bicep) after `ssh mo@<ip>`.
+# Run once on the training VM (infra/training-vm.bicep) after `ssh azureuser@<ip>`.
 # Mounts the data disk at /data and installs ostris/ai-toolkit, which trains LoRAs for
 # Wan 2.2 (video) and Z-Image (images).
 set -euo pipefail

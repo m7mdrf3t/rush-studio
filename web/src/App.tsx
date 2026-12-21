@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { api, ApiError, apiKey } from "./api";
+import { api, ApiError, apiKey, DEMO } from "./api";
 import type { Catalog, Job, Usage } from "./types";
 import GenerateForm, { type Seed } from "./components/GenerateForm";
 import History from "./components/History";
@@ -78,6 +78,14 @@ export default function App() {
 
   return (
     <div className="app">
+      {DEMO && (
+        <div className="demo-banner" dir="ltr">
+          Live demo with sample data. No AI calls are made.{" "}
+          <a href="https://github.com/m7mdrf3t/rush-studio" target="_blank" rel="noreferrer">
+            Deploy your own →
+          </a>
+        </div>
+      )}
       <header className="top">
         <div className="brand">
           <span className="logo">RUSH</span>
